@@ -1,0 +1,4 @@
+<Solution>
+  <Project Path="ComandasBarra/ComandasBarra.csproj" />
+  <Project Path="ComponentesGC/ComponentesGC.csproj" />
+</Solution>
