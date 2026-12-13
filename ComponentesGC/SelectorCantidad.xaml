@@ -5,8 +5,48 @@
              xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
              xmlns:local="clr-namespace:ComponentesGC"
              mc:Ignorable="d" 
-             d:DesignHeight="450" d:DesignWidth="800">
+             d:DesignHeight="40" d:DesignWidth="110">
     <Grid>
-            
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="30"/>
+            <ColumnDefinition Width="50"/>
+            <ColumnDefinition Width="30"/>
+        </Grid.ColumnDefinitions>
+
+        <!-- Botón restar -->
+        <Button x:Name="btnRestar"
+            Grid.Column="0"
+            Content="-"
+            Width="30"
+            Height="30"
+            FontSize="16"
+            Background="LightGray"
+            Click="BtnRestar_Click"/>
+
+        <!-- Número -->
+        <Border Grid.Column="1"
+            Width="50"
+            Height="30"
+            Background="White"
+            BorderBrush="Black"
+            BorderThickness="1">
+
+            <TextBlock Text="{Binding Valor, RelativeSource={RelativeSource AncestorType={x:Type local:SelectorCantidad}}}"
+                   FontSize="16"
+                   TextAlignment="Center"
+                   VerticalAlignment="Center"
+                   HorizontalAlignment="Center"/>
+        </Border>
+
+        <!-- Botón sumar -->
+        <Button x:Name="btnSumar"
+            Grid.Column="2"
+            Content="+"
+            Width="30"
+            Height="30"
+            FontSize="16"
+            Background="LightGray"
+            Click="BtnSumar_Click"/>
+
     </Grid>
 </UserControl>
