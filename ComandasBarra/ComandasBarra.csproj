@@ -10,7 +10,8 @@
 
 	<!--Referenciamos la biblioteca-->
 	<ItemGroup>
-		<ProjectReference Include="..\ComponentesGC\ComponentesGC.csproj"/>
+		<ProjectReference Include="..\ComponentesGC\ComponentesGC.csproj" />
+		<Resource Include="Assets\**\*.jpg" />
 	</ItemGroup>
-
+	
 </Project>

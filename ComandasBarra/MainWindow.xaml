@@ -3,10 +3,201 @@
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
         xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
-        xmlns:local="clr-namespace:ComandasBarra"
+        xmlns:gc="clr-namespace:ComponentesGC;assembly=ComponentesGC"
         mc:Ignorable="d"
-        Title="MainWindow" Height="450" Width="800">
-    <Grid>
+        Title="ComandasBarra - Cafetería IES Gran Capitán"
+        Height="800" Width="1280" MinWidth="900" MinHeight="600"
+        Background="#F5F1EA"
+        Closing="Window_Closing">
 
+    <Window.Resources>
+        <!-- Botón azul con esquinas redondeadas -->
+        <Style x:Key="BotonPrincipal" TargetType="Button">
+            <Setter Property="Background" Value="#0F6CBD"/>
+            <Setter Property="Foreground" Value="White"/>
+            <Setter Property="FontWeight" Value="SemiBold"/>
+            <Setter Property="Height" Value="44"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border x:Name="fondo" Background="{TemplateBinding Background}" CornerRadius="8">
+                            <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter TargetName="fondo" Property="Opacity" Value="0.88"/>
+                            </Trigger>
+                            <Trigger Property="IsPressed" Value="True">
+                                <Setter TargetName="fondo" Property="Opacity" Value="0.7"/>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+    </Window.Resources>
+
+    <Grid Margin="20,12,20,16">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+
+        <!-- ===== CABECERA: logo, título y buscador ===== -->
+        <Grid Grid.Row="0" Margin="0,0,0,12">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="Auto"/>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="400"/>
+            </Grid.ColumnDefinitions>
+
+            <Image Source="Assets/Productos/logo.jpg" Height="52" Margin="0,0,12,0"/>
+
+            <StackPanel Grid.Column="1" VerticalAlignment="Center">
+                <TextBlock Text="Cafetería" FontSize="24" FontWeight="Bold"/>
+                <TextBlock Text="IES Gran Capitán · Comandas de barra" Foreground="#6B7280"/>
+            </StackPanel>
+
+            <!-- Tu CampoBusqueda: el comando viene del ViewModel -->
+            <StackPanel Grid.Column="2" VerticalAlignment="Center">
+                <gc:CampoBusqueda Texto="{Binding Busqueda}"
+                                  BuscarCommand="{Binding BuscarCommand}"
+                                  TextoMarcador="Buscar producto o categoría y pulsa Intro"/>
+                <TextBlock Text="{Binding ResultadosTexto}" FontSize="11"
+                           Foreground="#6B7280" Margin="14,4,0,0"/>
+            </StackPanel>
+        </Grid>
+
+        <!-- ===== CUERPO ===== -->
+        <Grid Grid.Row="1">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="340"/>
+            </Grid.ColumnDefinitions>
+
+            <!-- ===== CARTA (izquierda) ===== -->
+            <DockPanel Grid.Column="0" Margin="0,0,16,0">
+
+                <StackPanel DockPanel.Dock="Top" Orientation="Horizontal" Margin="4,0,0,8">
+                    <TextBlock Text="Carta" FontSize="20" FontWeight="Bold"
+                               VerticalAlignment="Center" Margin="0,0,16,0"/>
+
+                    <!-- Leyenda de categorías: tampoco repite XAML -->
+                    <ItemsControl ItemsSource="{Binding Categorias}" VerticalAlignment="Center">
+                        <ItemsControl.ItemsPanel>
+                            <ItemsPanelTemplate>
+                                <StackPanel Orientation="Horizontal"/>
+                            </ItemsPanelTemplate>
+                        </ItemsControl.ItemsPanel>
+                        <ItemsControl.ItemTemplate>
+                            <DataTemplate>
+                                <StackPanel Orientation="Horizontal" Margin="0,0,14,0">
+                                    <Ellipse Width="9" Height="9" Fill="{Binding Pincel}" Margin="0,0,5,0"/>
+                                    <TextBlock Text="{Binding Nombre}" FontSize="12" VerticalAlignment="Center"/>
+                                </StackPanel>
+                            </DataTemplate>
+                        </ItemsControl.ItemTemplate>
+                    </ItemsControl>
+                </StackPanel>
+
+                <ScrollViewer VerticalScrollBarVisibility="Auto" PanningMode="VerticalOnly">
+                    <!-- UNA sola plantilla para los 12 productos -->
+                    <ItemsControl x:Name="ListaCarta" ItemsSource="{Binding Carta}">
+                        <ItemsControl.ItemsPanel>
+                            <ItemsPanelTemplate>
+                                <WrapPanel/>
+                            </ItemsPanelTemplate>
+                        </ItemsControl.ItemsPanel>
+                        <ItemsControl.ItemTemplate>
+                            <DataTemplate>
+                                <gc:TarjetaProducto Width="190" Margin="4,0,8,12"
+                                                    Nombre="{Binding Nombre}"
+                                                    Precio="{Binding Precio}"
+                                                    ColorCategoria="{Binding ColorCategoria}"
+                                                    Imagen="{Binding Imagen}"
+                                                    Cantidad="{Binding Cantidad}"/>
+                            </DataTemplate>
+                        </ItemsControl.ItemTemplate>
+                    </ItemsControl>
+                </ScrollViewer>
+            </DockPanel>
+
+            <!-- ===== COMANDA (derecha) ===== -->
+            <Border Grid.Column="1" Background="White" BorderBrush="#E3DED5" BorderThickness="1"
+                    CornerRadius="14" Padding="16">
+                <Grid>
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="*"/>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="Auto"/>
+                    </Grid.RowDefinitions>
+
+                    <TextBlock Text="Comanda" FontSize="18" FontWeight="Bold"/>
+
+                    <!-- Comensales: de 1 a 12 -->
+                    <Border Grid.Row="1" Background="#F5F1EA" CornerRadius="8" Padding="12,6" Margin="0,10,0,8">
+                        <Grid>
+                            <TextBlock Text="Comensales" VerticalAlignment="Center"/>
+                            <gc:SelectorCantidad x:Name="SelectorComensales" HorizontalAlignment="Right"
+                                                 Minimo="1" Maximo="12"
+                                                 Valor="{Binding Comensales}"/>
+                        </Grid>
+                    </Border>
+
+                    <!-- Líneas de la comanda -->
+                    <ScrollViewer Grid.Row="2" VerticalScrollBarVisibility="Auto" PanningMode="VerticalOnly">
+                        <ItemsControl ItemsSource="{Binding Lineas}">
+                            <ItemsControl.ItemTemplate>
+                                <DataTemplate>
+                                    <Grid Margin="0,4">
+                                        <Grid.ColumnDefinitions>
+                                            <ColumnDefinition Width="34"/>
+                                            <ColumnDefinition Width="*"/>
+                                            <ColumnDefinition Width="Auto"/>
+                                        </Grid.ColumnDefinitions>
+                                        <Image Source="{Binding Imagen}" Width="30" Height="30" Stretch="UniformToFill"/>
+                                        <StackPanel Grid.Column="1" Margin="8,0" VerticalAlignment="Center">
+                                            <TextBlock Text="{Binding Nombre}" FontSize="12" TextTrimming="CharacterEllipsis"/>
+                                            <TextBlock Text="{Binding Detalle}" FontSize="10" Foreground="#6B7280"/>
+                                        </StackPanel>
+                                        <TextBlock Grid.Column="2" VerticalAlignment="Center"
+                                                   FontSize="12" FontWeight="SemiBold"
+                                                   Text="{Binding Importe, StringFormat=C, ConverterCulture=es-ES}"/>
+                                    </Grid>
+                                </DataTemplate>
+                            </ItemsControl.ItemTemplate>
+                        </ItemsControl>
+                    </ScrollViewer>
+
+                    <!-- Total -->
+                    <Border Grid.Row="3" BorderBrush="#E3DED5" BorderThickness="0,1,0,0"
+                            Margin="0,8,0,0" Padding="0,10,0,0">
+                        <Grid>
+                            <StackPanel VerticalAlignment="Center">
+                                <TextBlock Text="Total" FontWeight="SemiBold"/>
+                                <TextBlock Text="{Binding Unidades, StringFormat='{}{0} unidades'}"
+                                           FontSize="10" Foreground="#6B7280"/>
+                            </StackPanel>
+                            <TextBlock HorizontalAlignment="Right" FontSize="26" FontWeight="Bold"
+                                       Foreground="#0F6CBD"
+                                       Text="{Binding Total, StringFormat=C, ConverterCulture=es-ES}"/>
+                        </Grid>
+                    </Border>
+
+                    <Button Grid.Row="4" Content="Nueva comanda" Margin="0,12,0,0"
+                            Style="{StaticResource BotonPrincipal}" Click="NuevaComanda_Click"/>
+
+                    <!-- Registro de cambios -->
+                    <StackPanel Grid.Row="5" Margin="0,12,0,0">
+                        <TextBlock Text="Registro" FontSize="11" Foreground="#6B7280" Margin="0,0,0,2"/>
+                        <ListBox ItemsSource="{Binding Registro}" Height="130"
+                                 FontFamily="Consolas" FontSize="11" BorderBrush="#E3DED5"/>
+                    </StackPanel>
+                </Grid>
+            </Border>
+        </Grid>
     </Grid>
 </Window>
