@@ -59,17 +59,17 @@ public partial class CampoBusqueda : UserControl
         remove { RemoveHandler(BuscarEvent, value); }
     }
 
-    // FUNCIONAMIENTO INTERNO
-    // Tecla pulsada en la caja: si es Intro, buscar.
+    // FUNCIONAMIENTO
+    // Tecla pulsada en la caja, si es Intro, buscar.
     private void Caja_KeyDown(object sender, KeyEventArgs e)
     {
         if (e.Key != Key.Enter) return;
 
         LanzarBusqueda();
-        e.Handled = true;   // Intro ya está atendido: que no siga subiendo a otros controles
+        e.Handled = true;   // Intro ya está atendido, que no siga subiendo a otros controles
     }
 
-    // Botón X: borra el texto, busca otra vez (así se quita el filtro)
+    // Botón X, borra el texto, busca otra vez (así se quita el filtro)
     // y devuelve el cursor a la caja.
     private void Borrar_Click(object sender, RoutedEventArgs e)
     {

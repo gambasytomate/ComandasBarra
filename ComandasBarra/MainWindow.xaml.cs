@@ -1,5 +1,4 @@
-﻿using ComandasBarra.ViewModels;
-using ComandasBarra.ViewModels.ComandasBarra.ViewModels.ComandasBarra.ViewModels;
+﻿using ComandasBarra.ViewModels.ComandasBarra.ViewModels;
 using ComponentesGC;
 using System.ComponentModel;
 using System.Windows;
@@ -8,7 +7,7 @@ namespace ComandasBarra
 {
     public partial class MainWindow : Window
     {
-        // El ViewModel: aquí viven los datos y la lógica. La ventana solo los muestra.
+        // El ViewModel aquí está la logica.
         private readonly MainViewModel _vm = new MainViewModel();
 
         public MainWindow()
@@ -40,8 +39,10 @@ namespace ComandasBarra
 
         private void NuevaComanda_Click(object sender, RoutedEventArgs e)
         {
-            _vm.NuevaComanda();                // vacía cantidades y registro
-            SelectorComensales.Reiniciar();    // vuelve al mínimo (1), como pide el PDF
+            // vacía cantidades y registro
+            _vm.NuevaComanda();
+            // vuelve al mínimo
+            SelectorComensales.Reiniciar();    
         }
 
         // Al cerrar la ventana se guarda la comanda en curso
